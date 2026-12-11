@@ -152,10 +152,10 @@ Parameter parameters[] = {
 
 void setupParameters() {
 	print("Setup parameters\n");
-	storage.begin("flix");
+	storage.begin("flix");//открывает в NVS (Flash-памяти ESP32) пространство имён "flix".
 	// Read parameters from storage
 	for (auto &parameter : parameters) {
-		parameter.initial = parameter.value.get();
+		parameter.initial = parameter.value.get();//читает значение, которое задано в коде по умолчанию, и сохраняет его в initial.
 		if (storage.isKey(parameter.name)) {
 			parameter.value.set(storage.getFloat(parameter.name));
 		}
