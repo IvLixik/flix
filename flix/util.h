@@ -11,28 +11,32 @@
 const float ONE_G = 9.80665;
 extern float t;
 
-#define STRINGIFY(x) __STRINGIFY(x)
+#define STRINGIFY(x) __STRINGIFY(x) // Преобразует значение/макрос в строковый литерал
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
 
+
+//Линейное масштабирование числа x из диапазона [in_min, in_max] в диапазон [out_min, out_max]
 float mapf(float x, float in_min, float in_max, float out_min, float out_max) {
 	return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
 }
-
+//// Возвращает true, если число x некорректное (NaN или бесконечность ±inf)
 bool invalid(float x) {
 	return !isfinite(x);
 }
 
+// Возвращает true, если число x конечное (не NaN и не бесконечность)
 bool valid(float x) {
 	return isfinite(x);
 }
 
+// Безопасное сравнение двух чисел с плавающей точкой с учётом погрешности epsilon
 bool floatEquals(float a, float b, float epsilon = 0) {
 	if (isnan(a) && isnan(b)) return true;
 	if (a == b) return true;
 	return fabsf(a - b) <= epsilon;
 }
 
-// Wrap angle to [-PI, PI)
+// Приводит любой угол (в радианах) к диапазону [-PI, PI)
 float wrapAngle(float angle) {
 	angle = fmodf(angle, 2 * PI);
 	if (angle > PI) {
@@ -43,7 +47,7 @@ float wrapAngle(float angle) {
 	return angle;
 }
 
-// Split string by whitespace
+// Разбивает строку str по пробельным символам на массив из TOKENS подстрок
 template <size_t TOKENS>
 void split(const String& str, String (&arr)[TOKENS]) {
 	size_t pos = 0;
@@ -56,7 +60,7 @@ void split(const String& str, String (&arr)[TOKENS]) {
 	}
 }
 
-// Simplified ESP-NOW Serial without resends
+// Упрощённый канал связи поверх ESP-NOW без повторной отправки потерянных пакетов
 class ESPNOWSerial : public ESP_NOW_Serial_Class {
 public:
 	int lost = 0;

@@ -3,7 +3,7 @@
 
 // Parameters storage in flash memory
 
-#include <Preferences.h>
+#include <Preferences.h>// cтандартная библиотека для ESP32
 #include "util.h"
 
 Preferences storage;
